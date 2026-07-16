@@ -1,6 +1,6 @@
-# Guía de publicación futura en GitHub
+# Guía de publicación en GitHub
 
-Esta guía es informativa. El Hito 4 no creó un remoto ni ejecutó `push`.
+Esta guía documenta el procedimiento seguro utilizado para publicar el proyecto sin incluir secretos ni datos locales.
 
 ## 1. Comprobar el repositorio
 
@@ -24,15 +24,13 @@ git diff --check
 git grep -n -i -E 'password\s*=|secret\s*=|api[_-]?key\s*='
 ```
 
-## 2. Crear el repositorio
+## 2. Comprobar el repositorio remoto
 
-Cuando informe y PPTX estén terminados, cree el repositorio desde la interfaz web de GitHub. Para un trabajo académico con datos ficticios y sin secretos puede usarse un repositorio público; si la institución limita la difusión, use uno privado.
+El destino de esta entrega es `https://github.com/RodrigoRicse/sumaq-nosql`. Antes del primer envío se debe comprobar su rama principal y si contiene historial.
 
-No inicialice el remoto con README o `.gitignore` si ya existen localmente.
+## 3. Rama principal
 
-## 3. Rama principal opcional
-
-El repositorio local usa `master`. Si se decide utilizar `main`:
+La publicación final utiliza `main`. Si la copia local todavía usa `master`:
 
 ```powershell
 git branch -m master main
@@ -40,29 +38,19 @@ git branch -m master main
 
 ## 4. Agregar y comprobar el remoto
 
-Sustituya la URL por la del repositorio recién creado:
-
 ```powershell
-git remote add origin https://github.com/USUARIO/sumaq-nosql.git
+git remote add origin https://github.com/RodrigoRicse/sumaq-nosql.git
 git remote -v
 ```
 
 ## 5. Publicar
 
-Para `main`:
-
 ```powershell
 git push -u origin main
-```
-
-Para conservar `master`:
-
-```powershell
-git push -u origin master
 ```
 
 La autenticación debe realizarse mediante el mecanismo seguro configurado por Git Credential Manager o una clave SSH; no escriba tokens dentro del repositorio.
 
 ## 6. Obtener el enlace
 
-Después del `push`, copie la URL visible en el navegador y compruebe desde una sesión privada que la visibilidad sea la esperada. Añada ese enlace al informe y a la presentación final.
+Después del `push`, compruebe que `main` siga el remoto, que `git status` esté limpio y que el commit final sea visible en GitHub. Nunca use `force push` para esta entrega.

@@ -66,9 +66,10 @@ AUDITORIA FINAL: PASS
 
 Se crearon tres fuentes Mermaid. `mmdc` no estaba instalado y `npx --no-install mmdc` devolvió código 1, por lo que no se generaron SVG. El comando recomendado está en `diagramas/README.md`.
 
-## Limitaciones y capturas pendientes
+## Limitaciones y cierre documental
 
 - Los resultados de rendimiento con 20 documentos por fragmento son demostrativos.
-- Las capturas R01–D04 deben tomarse manualmente siguiendo `evidencias/GUIA_CAPTURAS.md`.
-- Informe, PPTX y publicación en GitHub permanecen pendientes.
-- No se inventaron capturas ni archivos renderizados.
+- Las capturas R01–D04 fueron incorporadas siguiendo `evidencias/GUIA_CAPTURAS.md` y revisadas antes de la publicación.
+- El informe y el PPTX se incorporaron bajo `entregables/`; los diagramas renderizados se incorporaron bajo `diagramas/`.
+- La publicación final fue autorizada para `https://github.com/RodrigoRicse/sumaq-nosql`.
+- El replica set de dos nodos continúa siendo una configuración académica sin alta disponibilidad automática completa.

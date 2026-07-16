@@ -151,6 +151,7 @@ El cierre técnico fue autorizado y se completó en el Hito 4.
 - Auditoría final con resumen PASS/FAIL y código de salida.
 - Tres diagramas definitivos en Mermaid.
 - Matriz de cumplimiento, resultados técnicos, guía de capturas y guía de publicación futura.
+- Informe DOCX, presentación PPTX, diagramas PNG y capturas finales organizados bajo `entregables/`, `diagramas/` y `evidencias/`.
 - Prueba segura de escritura rechazada para `consulta_sumaq`.
 - Guía de evidencias con nombres de archivo R01–D04.
 
@@ -175,9 +176,10 @@ El cierre técnico fue autorizado y se completó en el Hito 4.
 ### Pruebas pendientes
 
 - No quedan pruebas técnicas pendientes dentro del Hito 4.
-- Las capturas deben tomarse manualmente siguiendo `evidencias/GUIA_CAPTURAS.md`.
-- Informe, PPTX y publicación remota no se iniciaron.
+- Las capturas requeridas fueron incorporadas siguiendo `evidencias/GUIA_CAPTURAS.md`.
+- El informe y la presentación fueron incorporados en sus rutas finales.
+- La publicación final fue autorizada para la rama `main` del repositorio `RodrigoRicse/sumaq-nosql`.
 
 ### Próximo hito
 
-Redactar el informe, tomar capturas, preparar el PPTX y decidir la publicación únicamente con autorización expresa.
+No quedan hitos de implementación pendientes; cualquier cambio posterior debe tratarse como mantenimiento de la entrega publicada.

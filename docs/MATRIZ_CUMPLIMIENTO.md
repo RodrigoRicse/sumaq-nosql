@@ -10,10 +10,10 @@
 | Tres funciones / pipelines | Reportes reutilizables | Ventas por sede, productos vendidos y ventas por modalidad con `$unionWith` | `scripts/06_funciones_reportes.js` | `evidencias/funciones/hito3_funciones.md` | F01–F03 | Completado |
 | Índice | Índice compuesto y `explain` | `idx_modalidad_estado_fecha` en ambos fragmentos; comparación COLLSCAN/IXSCAN | `scripts/07_indices.js` | `evidencias/indices/hito3_indices.md` | I01–I03 | Completado |
 | Usuarios y privilegios | Administrador y solo lectura | `admin_sumaq` con escritura/administración; `consulta_sumaq` con lectura | `scripts/02_crear_usuarios.js`, `scripts/12_prueba_escritura_rechazada.js` | Hitos 1, 3 y auditoría final | U01–U03 | Completado |
-| Anexos | Evidencias y material reproducible | Guías, resultados técnicos, scripts y fuentes Mermaid | `evidencias/`, `docs/`, `diagramas/` | Evidencias textuales por hito | Todas las indicadas | Preparado |
+| Anexos | Evidencias y material reproducible | Guías, resultados técnicos, scripts, fuentes Mermaid y PNG | `evidencias/`, `docs/`, `diagramas/` | Evidencias textuales y capturas R01–D04 | Todas las indicadas | Completado |
 | Script completo | Entregable único de base de datos | Script generado desde fuentes canónicas y orquestador PowerShell | `entregables/script_bd/` | `evidencias/hito4_cierre_tecnico.md` | Salida de ejecución | Completado |
-| Repositorio | Estructura local auditable | Git local, `.gitignore`, auditoría de secretos y commits por hito | `.gitignore`, `powershell/final-audit.ps1` | Historial Git local | `git status` | Preparado localmente |
-| PPTX | Presentación académica | No creada por estar fuera del Hito 4 | `presentacion/` | Ninguna | Pendiente | Pendiente |
-| Informe | Documento académico final | Insumos técnicos preparados; redacción no iniciada | `informe/`, `docs/RESULTADOS_TECNICOS.md` | Matriz, resultados y guía | Pendiente | Pendiente |
+| Repositorio | Estructura local auditable y publicación final | `.gitignore`, auditoría de secretos, historial por hitos y rama principal `main` | `.gitignore`, `powershell/final-audit.ps1` | Historial Git y repositorio remoto | `git status` | Completado |
+| PPTX | Presentación académica | Presentación final con arquitectura, pruebas y resultados | `entregables/presentacion/Presentacion_Sumaq_NoSQL.pptx` | Archivo PPTX validado | Presentación | Completado |
+| Informe | Documento académico final | Informe final con diseño, implementación, pruebas, resultados y conclusiones | `entregables/informe/Informe_Proyecto_Sumaq_NoSQL.docx` | Archivo DOCX validado | Informe | Completado |
 
-La matriz refleja el estado técnico verificado. “Preparado” no significa que el informe, las capturas o la presentación hayan sido terminados.
+La matriz refleja el cierre técnico y documental verificado para la entrega final.

@@ -5,9 +5,12 @@
 *.key
 *.keyfile
 keyfile
+mongo-keyfile
 
 # Datos y respaldos locales
 data/
+mongodb-data/
+volumes/
 backups/
 dump/
 *.bson
@@ -16,7 +19,11 @@ dump/
 # Temporales y editores
 .idea/
 .vscode/
+__pycache__/
+node_modules/
 *.log
 *.tmp
+~$*.docx
+~$*.pptx
 Thumbs.db
 .DS_Store

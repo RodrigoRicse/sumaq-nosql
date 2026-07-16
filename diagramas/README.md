@@ -1,6 +1,6 @@
 # Diagramas Mermaid
 
-Los archivos `.mmd` son las fuentes definitivas de los tres diagramas. Durante el Hito 4 no se encontró `mmdc` instalado ni una copia local utilizable mediante `npx --no-install`; por ello no se generaron ni se afirmaron archivos SVG.
+Los archivos `.mmd` son las fuentes editables de los tres diagramas y los archivos `.png` son las versiones renderizadas incluidas en la entrega final. No se generaron SVG porque Mermaid CLI no estaba instalado durante el cierre técnico.
 
 Para renderizarlos posteriormente sin instalar una herramienta global, puede usarse una versión fijada de Mermaid CLI:
 
@@ -10,4 +10,4 @@ npx --yes @mermaid-js/mermaid-cli@11.4.2 -i .\diagramas\fragmentacion_horizontal
 npx --yes @mermaid-js/mermaid-cli@11.4.2 -i .\diagramas\replicacion_dos_nodos.mmd -o .\diagramas\replicacion_dos_nodos.svg
 ```
 
-Otra opción es abrir cada fuente en Mermaid Live Editor y exportar manualmente SVG o PNG. Revise visualmente etiquetas, saltos de línea y legibilidad antes de incorporar las imágenes al informe.
+Otra opción es abrir cada fuente en Mermaid Live Editor y exportar manualmente SVG o PNG. Las versiones PNG incluidas fueron revisadas antes de incorporarse al informe y a la presentación.
