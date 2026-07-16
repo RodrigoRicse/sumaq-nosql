@@ -190,11 +190,11 @@ function sincronizarColeccion(nombre, documentos) {
   }));
   const resultado = coleccion.bulkWrite(operaciones, { ordered: true });
   const idsEsperados = documentos.map((documento) => documento._id);
-  const eliminados = coleccion.deleteMany({ _id: { $nin: idsEsperados } });
+  const extrasPreservados = coleccion.countDocuments({ _id: { $nin: idsEsperados } });
   print(
     `${nombre}: esperados=${documentos.length}, insertados=${resultado.upsertedCount}, `
       + `actualizados=${resultado.modifiedCount}, conservados=${resultado.matchedCount - resultado.modifiedCount}, `
-      + `extras_eliminados=${eliminados.deletedCount}`
+      + `extras_preservados=${extrasPreservados}`
   );
 }
 

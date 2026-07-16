@@ -1,0 +1,23 @@
+flowchart TB
+    PC["Computadora local<br/>Windows + Docker Desktop"]
+    DC["Docker Compose<br/>red sumaq-mongo-private"]
+    RS["Replica set rsSumaq"]
+    P["mongo-primary<br/>PRIMARY<br/>puerto local 27017"]
+    S["mongo-secondary<br/>SECONDARY<br/>puerto local 27018"]
+    OP["oplog<br/>replicacion asincrona"]
+    VP[("Volumen independiente<br/>sumaq-mongo-primary-data")]
+    VS[("Volumen independiente<br/>sumaq-mongo-secondary-data")]
+
+    PC --> DC
+    DC --> RS
+    RS --> P
+    RS --> S
+    P -->|operaciones confirmadas| OP
+    OP -->|aplicacion asincrona| S
+    P --- VP
+    S --- VS
+
+    classDef primary fill:#dcfce7,stroke:#16a34a,color:#14532d
+    classDef secondary fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+    class P primary
+    class S secondary

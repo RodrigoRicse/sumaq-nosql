@@ -53,6 +53,15 @@ Esto no es sharding nativo. Los dos miembros del replica set almacenarán copias
 - En la ejecución verificada, el optimizador eligió naturalmente `IXSCAN` después de crear el índice, por lo que no fue necesario usar `hint()`.
 - Los comandos PowerShell del hito leen `.env`, validan la salud de Docker y permiten usar `admin_sumaq` o `consulta_sumaq` sin mostrar claves.
 
+## Decisiones del Hito 4
+
+- `SumaqNoSQL_ScriptCompleto.js` se genera desde las fuentes canónicas 03–07 para evitar implementaciones contradictorias.
+- La carga idempotente conserva documentos adicionales y deja que las verificaciones informen conteos inesperados; no los elimina automáticamente.
+- El orquestador ejecuta el script como administrador de infraestructura para poder crear usuarios ausentes o comprobar roles existentes sin cambiar contraseñas.
+- La auditoría espera explícitamente la elección PRIMARY/SECONDARY después de reiniciar; un proceso saludable no implica que la elección ya haya concluido.
+- Los diagramas definitivos se versionan como Mermaid `.mmd`. No se generaron SVG porque no se encontró Mermaid CLI instalado.
+- GitHub, informe y presentación permanecen fuera del cierre técnico y requieren autorización posterior.
+
 ## Alcance completo planificado
 
 1. Infraestructura autenticada con Docker Compose y réplica de dos miembros.

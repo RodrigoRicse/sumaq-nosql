@@ -1,0 +1,60 @@
+erDiagram
+    SEDES ||--o{ PEDIDOS_S01 : "identifica S01"
+    SEDES ||--o{ PEDIDOS_S02 : "identifica S02"
+    CLIENTES ||--o{ PEDIDOS_S01 : "referencia y embebe"
+    CLIENTES ||--o{ PEDIDOS_S02 : "referencia y embebe"
+    PRODUCTOS ||--o{ ITEM_EMBEBIDO : "referenciado por"
+    PEDIDOS_S01 ||--|{ ITEM_EMBEBIDO : contiene
+    PEDIDOS_S02 ||--|{ ITEM_EMBEBIDO : contiene
+    PEDIDOS_S01 ||--|| CLIENTE_EMBEBIDO : embebe
+    PEDIDOS_S02 ||--|| CLIENTE_EMBEBIDO : embebe
+    PEDIDOS_S01 ||--|| PAGO_EMBEBIDO : embebe
+    PEDIDOS_S02 ||--|| PAGO_EMBEBIDO : embebe
+
+    SEDES {
+        string _id
+        string nombre
+        string distrito
+        boolean activa
+    }
+    PRODUCTOS {
+        string _id
+        string nombre
+        string categoria
+        decimal precio
+    }
+    CLIENTES {
+        objectId _id
+        string nombres
+        string telefono
+    }
+    PEDIDOS_S01 {
+        objectId _id
+        string codigo_pedido
+        string sede_id "S01"
+        date fecha_pedido
+        decimal total
+    }
+    PEDIDOS_S02 {
+        objectId _id
+        string codigo_pedido
+        string sede_id "S02"
+        date fecha_pedido
+        decimal total
+    }
+    CLIENTE_EMBEBIDO {
+        objectId cliente_id
+        string nombre_completo
+        string telefono
+    }
+    ITEM_EMBEBIDO {
+        string producto_id
+        int cantidad
+        decimal precio_unitario
+        decimal subtotal
+    }
+    PAGO_EMBEBIDO {
+        string metodo
+        string estado
+        decimal monto
+    }

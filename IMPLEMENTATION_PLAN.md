@@ -7,8 +7,8 @@
 | 1 | Repositorio base e infraestructura MongoDB funcional | Completado y verificado (2026-07-15) |
 | 2 | Colecciones, JSON Schema y datos académicos | Completado y verificado (2026-07-15) |
 | 3 | Consultas, funciones, índices y `explain` | Completado y verificado (2026-07-15) |
-| 4 | Consolidación del informe académico | Pendiente |
-| 5 | Presentación y entrega final | Pendiente |
+| 4 | Cierre técnico y entregables reproducibles | Completado y verificado (2026-07-15) |
+| 5 | Informe, presentación y publicación | Pendiente |
 
 ## Hito 1
 
@@ -140,4 +140,44 @@ El Hito 3 fue autorizado y completó consultas, Aggregation Pipelines e índices
 
 ### Próximo hito
 
-Consolidar el informe académico y las evidencias visuales únicamente cuando exista autorización expresa.
+El cierre técnico fue autorizado y se completó en el Hito 4.
+
+## Hito 4
+
+### Implementado
+
+- Script completo generado desde los scripts canónicos 03–07 y dividido en 16 secciones académicas.
+- Orquestador PowerShell que lee `.env`, comprueba topología, ejecuta desde PRIMARY y valida replicación.
+- Auditoría final con resumen PASS/FAIL y código de salida.
+- Tres diagramas definitivos en Mermaid.
+- Matriz de cumplimiento, resultados técnicos, guía de capturas y guía de publicación futura.
+- Prueba segura de escritura rechazada para `consulta_sumaq`.
+- Guía de evidencias con nombres de archivo R01–D04.
+
+### Pruebas superadas
+
+- Dos ejecuciones manuales consecutivas del script final y dos ejecuciones adicionales dentro de la auditoría.
+- En todas las ejecuciones exitosas: 0 inserciones, 0 actualizaciones y 0 extras; conteos `2/12/10/20/20`.
+- Usuarios existentes conservados con roles correctos e índices sin duplicados.
+- Consultas `2/13/5` y reportes con total de 36 pedidos y S/ 3,454.00 sin cambios.
+- Reinicio normal seguido de topología estable, conteos idénticos y replicación válida.
+- Auditoría final: 9 pruebas PASS y 0 FAIL.
+- Auditoría de Git sin `.env`, keyfiles ni contraseñas locales fuera de `.env`.
+- Los 18 scripts PowerShell superaron inicialmente el parser; el conteo final se vuelve a validar antes del commit.
+
+### Problemas y soluciones
+
+- El primer consolidado aisló el cargador con un bloque y `mongosh` perdió el cierre sobre una constante. Se cambió el generador a funciones autoejecutables.
+- `docker compose cp` escribía progreso en stderr y fallaba cuando la salida era capturada. Se sustituyó por `docker cp --quiet`.
+- La primera auditoría comprobó salud antes de terminar la elección y obtuvo `not primary`. Se añadió espera activa de PRIMARY/SECONDARY y la siguiente auditoría pasó completamente.
+- No se encontró `mmdc` ni una instalación local utilizable; se conservaron fuentes `.mmd` y se documentó un comando de render posterior.
+
+### Pruebas pendientes
+
+- No quedan pruebas técnicas pendientes dentro del Hito 4.
+- Las capturas deben tomarse manualmente siguiendo `evidencias/GUIA_CAPTURAS.md`.
+- Informe, PPTX y publicación remota no se iniciaron.
+
+### Próximo hito
+
+Redactar el informe, tomar capturas, preparar el PPTX y decidir la publicación únicamente con autorización expresa.

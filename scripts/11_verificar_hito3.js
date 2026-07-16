@@ -83,9 +83,11 @@ asegurarHito3(ventasModalidadHito3.reduce((suma, fila) => suma + fila.cantidad_p
 
 const especificacionEsperadaHito3 = JSON.stringify({ modalidad: 1, estado: 1, fecha_pedido: -1 });
 for (const nombreFragmento of ["pedidos_s01", "pedidos_s02"]) {
-  const indice = baseHito3.getCollection(nombreFragmento).getIndexes().find((item) => item.name === "idx_modalidad_estado_fecha");
+  const indices = baseHito3.getCollection(nombreFragmento).getIndexes();
+  const indice = indices.find((item) => item.name === "idx_modalidad_estado_fecha");
   asegurarHito3(Boolean(indice), `${nombreFragmento} no tiene idx_modalidad_estado_fecha.`);
   asegurarHito3(JSON.stringify(indice.key) === especificacionEsperadaHito3, `${nombreFragmento} tiene claves de indice incorrectas.`);
+  asegurarHito3(indices.filter((item) => JSON.stringify(item.key) === especificacionEsperadaHito3).length === 1, `${nombreFragmento} tiene indices compuestos duplicados.`);
 }
 
 print("\n=== Verificacion integral del Hito 3 ===");
