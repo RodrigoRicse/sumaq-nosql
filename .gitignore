@@ -1,0 +1,22 @@
+# Secretos locales
+.env
+.env.*
+!.env.example
+*.key
+*.keyfile
+keyfile
+
+# Datos y respaldos locales
+data/
+backups/
+dump/
+*.bson
+*.wt
+
+# Temporales y editores
+.idea/
+.vscode/
+*.log
+*.tmp
+Thumbs.db
+.DS_Store

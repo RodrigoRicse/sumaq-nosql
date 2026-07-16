@@ -1,0 +1,113 @@
+name: sumaq-nosql
+
+x-mongo-image: &mongo-image mongo:8.0.13
+
+services:
+  mongo-keyfile-init:
+    image: *mongo-image
+    container_name: sumaq-keyfile-init
+    user: "0:0"
+    entrypoint: ["bash", "/opt/sumaq/generate-keyfile.sh"]
+    volumes:
+      - mongo-keyfile:/etc/mongo-keyfile
+      - ./docker/scripts/generate-keyfile.sh:/opt/sumaq/generate-keyfile.sh:ro
+    restart: "no"
+    networks:
+      - sumaq-private
+
+  mongo-primary:
+    image: *mongo-image
+    container_name: mongo-primary
+    hostname: mongo-primary
+    command:
+      - mongod
+      - --replSet
+      - ${MONGO_REPLICA_SET:?MONGO_REPLICA_SET no definido}
+      - --bind_ip_all
+      - --port
+      - "27017"
+      - --auth
+      - --keyFile
+      - /etc/mongo-keyfile/keyfile
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${MONGO_ROOT_USERNAME:?MONGO_ROOT_USERNAME no definido}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_ROOT_PASSWORD:?MONGO_ROOT_PASSWORD no definido}
+      MONGO_ADMIN_USERNAME: ${MONGO_ADMIN_USERNAME:?MONGO_ADMIN_USERNAME no definido}
+      MONGO_ADMIN_PASSWORD: ${MONGO_ADMIN_PASSWORD:?MONGO_ADMIN_PASSWORD no definido}
+      MONGO_READONLY_USERNAME: ${MONGO_READONLY_USERNAME:?MONGO_READONLY_USERNAME no definido}
+      MONGO_READONLY_PASSWORD: ${MONGO_READONLY_PASSWORD:?MONGO_READONLY_PASSWORD no definido}
+      MONGO_DATABASE: ${MONGO_DATABASE:?MONGO_DATABASE no definido}
+      MONGO_REPLICA_SET: ${MONGO_REPLICA_SET:?MONGO_REPLICA_SET no definido}
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-primary-data:/data/db
+      - mongo-keyfile:/etc/mongo-keyfile:ro
+      - ./docker/scripts:/opt/sumaq/docker-scripts:ro
+      - ./scripts:/opt/sumaq/scripts:ro
+    depends_on:
+      mongo-keyfile-init:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD-SHELL", "mongosh --quiet --eval 'quit(db.adminCommand({ ping: 1 }).ok ? 0 : 2)' >/dev/null 2>&1"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 30s
+    restart: unless-stopped
+    networks:
+      - sumaq-private
+
+  mongo-secondary:
+    image: *mongo-image
+    container_name: mongo-secondary
+    hostname: mongo-secondary
+    command:
+      - mongod
+      - --replSet
+      - ${MONGO_REPLICA_SET:?MONGO_REPLICA_SET no definido}
+      - --bind_ip_all
+      - --port
+      - "27017"
+      - --auth
+      - --keyFile
+      - /etc/mongo-keyfile/keyfile
+    environment:
+      MONGO_ADMIN_USERNAME: ${MONGO_ADMIN_USERNAME:?MONGO_ADMIN_USERNAME no definido}
+      MONGO_ADMIN_PASSWORD: ${MONGO_ADMIN_PASSWORD:?MONGO_ADMIN_PASSWORD no definido}
+      MONGO_READONLY_USERNAME: ${MONGO_READONLY_USERNAME:?MONGO_READONLY_USERNAME no definido}
+      MONGO_READONLY_PASSWORD: ${MONGO_READONLY_PASSWORD:?MONGO_READONLY_PASSWORD no definido}
+      MONGO_DATABASE: ${MONGO_DATABASE:?MONGO_DATABASE no definido}
+      MONGO_REPLICA_SET: ${MONGO_REPLICA_SET:?MONGO_REPLICA_SET no definido}
+    ports:
+      - "27018:27017"
+    volumes:
+      - mongo-secondary-data:/data/db
+      - mongo-keyfile:/etc/mongo-keyfile:ro
+      - ./docker/scripts:/opt/sumaq/docker-scripts:ro
+      - ./scripts:/opt/sumaq/scripts:ro
+    depends_on:
+      mongo-keyfile-init:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD-SHELL", "mongosh --quiet --eval 'quit(db.adminCommand({ ping: 1 }).ok ? 0 : 2)' >/dev/null 2>&1"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 30s
+    restart: unless-stopped
+    networks:
+      - sumaq-private
+
+volumes:
+  mongo-keyfile:
+    name: sumaq-mongo-keyfile
+  mongo-primary-data:
+    name: sumaq-mongo-primary-data
+  mongo-secondary-data:
+    name: sumaq-mongo-secondary-data
+
+networks:
+  sumaq-private:
+    name: sumaq-mongo-private
+    driver: bridge
