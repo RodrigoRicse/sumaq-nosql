@@ -12,7 +12,7 @@ Se usa la imagen oficial fijada `mongo:8.0.13`. La etiqueta explícita hace repr
 
 ## Estado verificado
 
-Los Hitos 1 y 2 fueron comprobados localmente el 15 de julio de 2026 con Docker Desktop en Windows. La réplica autenticada continúa saludable y contiene las cinco colecciones validadas con `2` sedes, `12` productos, `10` clientes y `20` pedidos por fragmento. Los resultados resumidos están en [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md).
+Los Hitos 1, 2 y 3 fueron comprobados localmente el 15 de julio de 2026 con Docker Desktop en Windows. La réplica autenticada continúa saludable, conserva los datos académicos y dispone de consultas, reportes con Aggregation Pipelines e índices compuestos verificados. Los resultados resumidos están en [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md).
 
 ## Preparación inicial
 
@@ -84,6 +84,54 @@ Leer un pedido directamente desde el secundario con `secondaryPreferred`:
 ```
 
 Los scripts deben ejecutarse en el orden `create-schema`, `load-sample-data` y `verify-data` la primera vez. Las dos primeras operaciones son idempotentes: una segunda carga conserva los 64 documentos esperados sin duplicarlos.
+
+## Hito 3: consultas, reportes e índices
+
+Ejecutar las tres consultas o una consulta específica:
+
+```powershell
+.\powershell\run-queries.ps1
+.\powershell\run-queries.ps1 -Consulta 1
+.\powershell\run-queries.ps1 -Consulta 2
+.\powershell\run-queries.ps1 -Consulta 3
+```
+
+Ejecutar las tres funciones o un reporte específico:
+
+```powershell
+.\powershell\run-reports.ps1
+.\powershell\run-reports.ps1 -Reporte sede
+.\powershell\run-reports.ps1 -Reporte productos
+.\powershell\run-reports.ps1 -Reporte modalidad
+```
+
+Comparar `explain("executionStats")` antes y después del índice. Este comando elimina controladamente solo `idx_modalidad_estado_fecha`, registra el plan previo y lo recrea en ambos fragmentos:
+
+```powershell
+.\powershell\test-index.ps1 -Modo comparar
+```
+
+Crear idempotentemente o verificar el índice sin ejecutar la comparación:
+
+```powershell
+.\powershell\test-index.ps1 -Modo crear
+.\powershell\test-index.ps1 -Modo verificar
+```
+
+Ejecutar todas las verificaciones del Hito 3, incluida una consulta y un pipeline con `consulta_sumaq`:
+
+```powershell
+.\powershell\verify-hito3.ps1
+```
+
+Ejecutar manualmente lecturas con `consulta_sumaq`:
+
+```powershell
+.\powershell\run-queries.ps1 -Consulta 1 -SoloLectura
+.\powershell\run-reports.ps1 -Reporte sede -SoloLectura
+```
+
+Los comandos leen las credenciales desde `.env` sin imprimirlas. Operan contra `mongo-primary` y comprueban previamente que Docker y ambos contenedores estén saludables.
 
 Ver los servicios:
 

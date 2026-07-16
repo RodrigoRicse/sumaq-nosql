@@ -44,6 +44,15 @@ Esto no es sharding nativo. Los dos miembros del replica set almacenarán copias
 - Las credenciales solo existen en `.env`, excluido de Git.
 - El keyfile real solo existe en el volumen Docker `sumaq-mongo-keyfile`.
 
+## Decisiones del Hito 3
+
+- Las funciones de reportes son JavaScript reutilizable ejecutado por `mongosh`; no se almacenan en `db.system.js` ni usan Atlas Functions.
+- Los reportes parten de `pedidos_s01` y unen `pedidos_s02` mediante `$unionWith`.
+- El índice `idx_modalidad_estado_fecha` usa `{ modalidad: 1, estado: 1, fecha_pedido: -1 }` en ambos fragmentos.
+- La comparación de planes elimina y recrea exclusivamente ese índice; no altera documentos.
+- En la ejecución verificada, el optimizador eligió naturalmente `IXSCAN` después de crear el índice, por lo que no fue necesario usar `hint()`.
+- Los comandos PowerShell del hito leen `.env`, validan la salud de Docker y permiten usar `admin_sumaq` o `consulta_sumaq` sin mostrar claves.
+
 ## Alcance completo planificado
 
 1. Infraestructura autenticada con Docker Compose y réplica de dos miembros.

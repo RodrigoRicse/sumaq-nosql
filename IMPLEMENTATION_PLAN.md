@@ -6,9 +6,9 @@
 |---|---|---|
 | 1 | Repositorio base e infraestructura MongoDB funcional | Completado y verificado (2026-07-15) |
 | 2 | Colecciones, JSON Schema y datos académicos | Completado y verificado (2026-07-15) |
-| 3 | Consultas y funciones de reportes | Pendiente |
-| 4 | Índices, `explain` y pruebas de usuarios | Pendiente |
-| 5 | Evidencias, informe y presentación | Pendiente |
+| 3 | Consultas, funciones, índices y `explain` | Completado y verificado (2026-07-15) |
+| 4 | Consolidación del informe académico | Pendiente |
+| 5 | Presentación y entrega final | Pendiente |
 
 ## Hito 1
 
@@ -59,7 +59,7 @@
 ### Pendiente
 
 - No quedan tareas técnicas pendientes dentro del Hito 1.
-- Al cerrar el Hito 1 no se habían ejecutado colecciones ni datos; ambos se completaron posteriormente en el Hito 2. Consultas, reportes e índices siguen pendientes.
+- Al cerrar el Hito 1 no se habían ejecutado colecciones ni datos; se completaron en el Hito 2 y las consultas, reportes e índices en el Hito 3.
 
 ## Hito 2
 
@@ -95,8 +95,49 @@
 ### Pruebas pendientes
 
 - No quedan pruebas pendientes dentro del Hito 2.
-- Consultas finales, Aggregation Pipelines e índices permanecen sin implementar por corresponder a los siguientes hitos.
+- Las consultas, Aggregation Pipelines e índices se implementaron posteriormente en el Hito 3.
 
 ### Próximo hito
 
-Implementar, previa autorización, las consultas NoSQL y funciones con Aggregation Pipelines; posteriormente crear y evaluar los índices definidos.
+El Hito 3 fue autorizado y completó consultas, Aggregation Pipelines e índices.
+
+## Hito 3
+
+### Implementado
+
+- Tres consultas NoSQL con filtros, proyecciones, orden y validación de resultados.
+- Funciones reutilizables `obtenerVentasPorSede()`, `obtenerProductosMasVendidos()` y `obtenerVentasPorModalidad()`.
+- Índice `idx_modalidad_estado_fecha` en `pedidos_s01` y `pedidos_s02`.
+- Comparación reproducible de `explain("executionStats")` antes y después del índice.
+- Comandos PowerShell para consultas, reportes, índices y verificación integral.
+- Modos individuales para obtener las evidencias E01–E12 sin exponer contraseñas.
+
+### Pruebas superadas
+
+- Consultas: 2 resultados en Consulta 1, 13 en Consulta 2 y 5 en Consulta 3; todos cumplieron sus filtros.
+- Ventas por sede: 18 pedidos por sede, 36 en total, con ventas S01 `1765.00` y S02 `1689.00`.
+- Productos más vendidos: cinco resultados, contrastados independientemente por unidades, ingresos y pedidos incluidos.
+- Ventas por modalidad: local 14, delivery 12 y recojo 10; total 36 pedidos.
+- Índices: nombre, campos y orden correctos en ambos fragmentos.
+- Antes del índice: `COLLSCAN + SORT`, 20 documentos, 0 claves y 2 resultados.
+- Después del índice: plan natural con `IXSCAN + SORT_MERGE + FETCH`, 2 documentos, 2 claves y 2 resultados.
+- No se ejecutó `hint()` porque el optimizador eligió el índice naturalmente.
+- `consulta_sumaq` ejecutó correctamente la Consulta 1 y el pipeline de ventas por sede.
+- Después de reiniciar ambos contenedores, las consultas, reportes e índices siguieron disponibles.
+- Dos ejecuciones posteriores confirmaron que el índice ya existía y no crearon duplicados.
+- Conteos antes y después: `2/12/10/20/20`; ninguna operación del hito modificó documentos.
+- Los 14 scripts PowerShell superaron el parser de Windows PowerShell.
+
+### Limitaciones
+
+- Con solo 20 documentos por fragmento, los tiempos observados de `0 ms` y `1 ms` no permiten conclusiones de rendimiento generalizables.
+- El uso natural de `IXSCAN` corresponde a esta consulta y estos datos; MongoDB puede elegir otro plan si cambian volumen o distribución.
+
+### Pruebas pendientes
+
+- No quedan pruebas pendientes dentro del Hito 3.
+- Informe, presentación y repositorio remoto no se prepararon por estar fuera del alcance autorizado.
+
+### Próximo hito
+
+Consolidar el informe académico y las evidencias visuales únicamente cuando exista autorización expresa.
