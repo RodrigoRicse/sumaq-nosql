@@ -12,7 +12,7 @@ Se usa la imagen oficial fijada `mongo:8.0.13`. La etiqueta explícita hace repr
 
 ## Estado verificado
 
-El Hito 1 fue comprobado localmente el 15 de julio de 2026 con Docker Desktop en Windows. Los dos contenedores quedaron saludables, la topología fue PRIMARY–SECONDARY, la autenticación rechazó accesos administrativos anónimos, la replicación funcionó y los datos persistieron después de reiniciar ambos contenedores. Los resultados resumidos están en [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md).
+Los Hitos 1 y 2 fueron comprobados localmente el 15 de julio de 2026 con Docker Desktop en Windows. La réplica autenticada continúa saludable y contiene las cinco colecciones validadas con `2` sedes, `12` productos, `10` clientes y `20` pedidos por fragmento. Los resultados resumidos están en [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md).
 
 ## Preparación inicial
 
@@ -45,6 +45,46 @@ Comprobar topología y replicación:
 .\powershell\verify-replica.ps1
 ```
 
+## Hito 2: esquema y datos académicos
+
+Crear o actualizar las cinco colecciones y sus validadores JSON Schema:
+
+```powershell
+.\powershell\create-schema.ps1
+```
+
+Cargar o conservar el conjunto determinístico de datos:
+
+```powershell
+.\powershell\load-sample-data.ps1
+```
+
+Verificar validadores, conteos, referencias, importes, fragmentación, tipos BSON, rechazo de documentos inválidos y replicación:
+
+```powershell
+.\powershell\verify-data.ps1
+```
+
+Consultar únicamente los conteos:
+
+```powershell
+.\powershell\show-data-summary.ps1 -Modo conteos
+```
+
+Comprobar los dos fragmentos lógicos:
+
+```powershell
+.\powershell\show-data-summary.ps1 -Modo fragmentos
+```
+
+Leer un pedido directamente desde el secundario con `secondaryPreferred`:
+
+```powershell
+.\powershell\show-data-summary.ps1 -Modo secundario
+```
+
+Los scripts deben ejecutarse en el orden `create-schema`, `load-sample-data` y `verify-data` la primera vez. Las dos primeras operaciones son idempotentes: una segunda carga conserva los 64 documentos esperados sin duplicarlos.
+
 Ver los servicios:
 
 ```powershell
@@ -73,7 +113,7 @@ Después de un reinicio destructivo se debe ejecutar otra vez `initialize-projec
 - Cada nodo tiene su propio volumen de datos.
 - Un contenedor auxiliar genera el keyfile en un tercer volumen; el secreto no reside en el árbol del proyecto.
 - El primario tiene prioridad electoral 2 y el secundario prioridad 1.
-- La fragmentación manual de pedidos se implementará después; no se usa sharding nativo.
+- La fragmentación manual usa `pedidos_s01` y `pedidos_s02`; no existe una colección física `pedidos` ni se usa sharding nativo.
 
 ## Diagnóstico básico
 

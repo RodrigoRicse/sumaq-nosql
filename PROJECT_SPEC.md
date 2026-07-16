@@ -27,6 +27,15 @@ La colección conceptual `pedidos` se fragmenta horizontalmente de forma manual:
 
 Esto no es sharding nativo. Los dos miembros del replica set almacenarán copias completas de las cinco colecciones.
 
+## Decisiones del modelo documental
+
+- Las cinco colecciones usan validación JSON Schema estricta y acción `error`.
+- Cada fragmento restringe mediante su esquema el identificador y nombre de la sede correspondiente.
+- Precios, subtotales, costos, pagos y totales usan `Decimal128`; las cantidades usan `Int32`.
+- Clientes y pedidos emplean `ObjectId` determinísticos para que las relaciones sean reproducibles.
+- La carga académica se sincroniza por `_id` mediante reemplazos con `upsert` y elimina únicamente documentos fuera del conjunto esperado dentro de las cinco colecciones del proyecto.
+- Los datos cubren junio de 2026 y reproducen exactamente las distribuciones académicas definidas para modalidad, estado y método de pago.
+
 ## Seguridad
 
 - Administrador de infraestructura definido por `MONGO_ROOT_USERNAME` en la base `admin`.
